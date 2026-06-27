@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>酸体系知识图谱原型</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">静态网页原型 · 本地 mock 数据 · GitHub Pages 友好</p>
+          <h1>酸体系知识图谱</h1>
+          <p class="lead">按名称、别名、简称或英文名检索，快速看酸体系、组成、适用场景和关联关系。</p>
+        </div>
+        <div class="stats" id="stats"></div>
+      </header>
+
+      <section class="querybar" aria-label="查询区">
+        <label class="search">
+          <span>检索酸体系名称</span>
+          <input id="searchInput" type="search" placeholder="例如：混酸 / Mud Acid / HCl" />
+        </label>
+        <div class="chips" id="categoryChips" role="tablist" aria-label="分类筛选"></div>
+      </section>
+
+      <section class="workspace">
+        <aside class="panel results">
+          <div class="panel-head">
+            <h2>结果列表</h2>
+            <span id="resultCount"></span>
+          </div>
+          <div id="resultList" class="result-list"></div>
+        </aside>
+
+        <section class="panel graph">
+          <div class="panel-head">
+            <h2>关系图</h2>
+            <span>选中节点可切换查看</span>
+          </div>
+          <div class="graph-stage" id="graphStage">
+            <svg class="graph-lines" id="graphLines" aria-hidden="true"></svg>
+            <div class="graph-center" id="graphCenter"></div>
+          </div>
+        </section>
+
+        <aside class="panel detail">
+          <div class="panel-head">
+            <h2>详情面板</h2>
+            <span>模拟数据库记录</span>
+          </div>
+          <div id="detailPanel" class="detail-panel"></div>
+        </aside>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
